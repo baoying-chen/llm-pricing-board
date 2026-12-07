@@ -84,7 +84,7 @@ Anthropic Claude,Claude Opus 5,"代码, Agent, 推理, 长任务",按量计费,1
 Anthropic Claude,Claude Sonnet 5,"均衡, 代码, Agent",按量计费,1M,128K,2.00,10.00,0.20,7.5折,$1.5,$7.5,$/百万tokens,Anthropic 官方
 Anthropic Claude,Claude Haiku 4.5,"极速, 低成本, 代码",按量计费,200K,-,1.00,5.00,0.10,7.5折,$0.75,$3.75,$/百万tokens,Anthropic 官方
 Anthropic Claude,Claude Fable 5,"创意写作, 长文本",按量计费,1M,128K,10.00,50.00,1.00,7.5折,$7.5,$37.5,$,Anthropic 官方
-Anthropic Claude,Claude Mythos 5,"推理, 代码, Agent",按量计费,1M,128K,10.00,50.00,0.50,7.5折,$7.5,$37.5,$/百万tokens,Anthropic 官方
+Anthropic Claude,Claude Mythos 5,"推理, 代码, Agent",按量计费,1M,128K,10.00,50.00,1.00,7.5折,$7.5,$37.5,$,Anthropic 官方
 Anthropic Claude,Claude Opus 4.8,"代码, Agent, 推理",按量计费,1M,-,5.00,25.00,0.50,7.5折,$3.75,$18.75,$/百万tokens,Anthropic 官方
 Anthropic Claude,Claude Opus 4.7,"代码, Agent, 推理",按量计费,1M,-,5.00,25.00,0.50,7.5折,$3.75,$18.75,$/百万tokens,Anthropic 官方
 Anthropic Claude,Claude Sonnet 4.6,"均衡, 代码, Agent",按量计费,1M,-,3.00,15.00,0.30,7.5折,$2.25,$11.25,$/百万tokens,Anthropic 官方
