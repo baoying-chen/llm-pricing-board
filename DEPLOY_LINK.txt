@@ -16,14 +16,14 @@ https://108da9a2adaa41bebd78cc6120a5ec04.app.workbuddy.host/
 - 管理：前往「设置—数据管理—应用」中管理。
 
 EdgeOne 链接（备用，浏览器直接打开看，需带 token）：
-https://llm-pricing-board-5vliub0d.edgeone.cool?eo_token=3f24d13ae4fb955e7f591170e56a39ea&eo_time=1796610074
-（生成时间：2026-12-07 10:18，Deployment ID dpydm2ycbqge）
+https://llm-pricing-board-5vliub0d.edgeone.cool?eo_token=110cc3278726c8fb9d595f7a0fd5e0d3&eo_time=1797213658
+（生成时间：2026-12-14 09:57，Deployment ID dpsaymj5j6lc）
 
 - 子域名永久固定：llm-pricing-board-5vliub0d.edgeone.cool
 - EdgeOne Makers 控制台：https://console.cloud.tencent.com/edgeone/pages/project/makers-tszoxxs3tkf0
 
 ⚠️ 重要：eo_token 有有效期（实测约 2~3 天），不是永久有效
-- 2026-12-07 重新部署拿到新 token（Deployment ID dpydm2ycbqge），旧 token（11-30 的 9f8ae56a…）请弃用，以本文件最新链接为准。
+- 2026-12-14 重新部署拿到新 token（Deployment ID dpsaymj5j6lc），旧 token（12-07 的 3f24d13a…）请弃用，以本文件最新链接为准。
 - 结论：链接需「每次部署后重新取用」，旧链接过几天会失效。
 - 判断方法：curl 直接请求永远是 401（网关对非浏览器请求一律拦截），不能作为判据；需用浏览器或 WebFetch 验证。
 - 根本解法（三选一，推荐 A）：
@@ -34,7 +34,17 @@ https://llm-pricing-board-5vliub0d.edgeone.cool?eo_token=3f24d13ae4fb955e7f59117
 更新频率：自动化任务每周一 09:00 抓取一次（WEEKLY），无变化则跳过部署。
 注意：若无变化跳过部署，token 不会刷新，链接可能在周中失效；建议届时手动重部署一次。
 
-【本轮】2026-12-07 10:18（每周定价刷新 + token 续期）—— 1 条价格更新
+【本轮】2026-12-14 09:57（每周定价刷新 + token 续期）—— 数据无变化，仅刷新链接
+- 抓取 13 家厂商官方定价页。本轮 WebFetch 全线受环境变量（CODEBUDDY_WEBFETCH_DISABLE_LOCAL_FALLBACK=1）限制不可用，按预案全部改用 WebSearch 多源核对：智谱 GLM、DeepSeek、Anthropic、OpenAI、Google Gemini、xAI Grok、小米 MiMo、Kimi、阿里 Qwen、豆包 Doubao、腾讯混元、百度 ERNIE、MiniMax 均已核对，全部已收录模型价格与官方现行价完全一致 → 本轮 0 条更新、0 条新增（updates_2026-12-14.json 为空），主表维持 125 条。
+- 差异项均为既定口径不写入：新代际模型（智谱 GLM-5.4、Claude Fable5.2/Opus5.5/Sonnet5.5/Haiku5.5、OpenAI GPT-6.x/5.6 系列、Gemini 4 Argon、Kimi k3.1-pro、Qwen3.8-max/3.7-max、MiniMax-M4、混元 Hy4 flash）按 10-23 口径不自动新增；OpenAI 官方页将 GPT-5/4.1/4o 标「已弃用」并给出与多源冲突的价格 → 保留旧数据；MiniMax 美元价 vs 主表¥币种冲突、Qwen 落地页多源价格互不一致 → 保留旧数据；Gemini 3.6/3.7/3.8 Flash 限时优惠价 0.75/3.75 至 2026-12-31 有效（2027-01-01 起标准价 1.50/7.50，届时需关注）。
+- 按约定跳过步骤4（build_discount / build_excel / history，折扣逻辑零改动）；三条外网链路照常刷新。
+- 三条链路全部刷新成功：
+  · 链路A GitHub Pages：deploy_site.py 推送 main（本轮无变更文件，Everything up-to-date，URL 不变）；主链接 https://baoying-chen.github.io/llm-pricing-board/ 不变。
+  · 链路B EdgeOne Makers：重新部署得新 token（dpsaymj5j6lc，eo_time 1797213658），覆盖 12-07 旧 token；注：原 edgeone.cmd 传绝对 Windows 路径报 localPath does not exist，改用 node 直接调 edgeone.js + 相对路径 . 部署成功。
+  · 链路C workbuddy.host：同步重发成功（sandboxId 108da9a2… 不变，sharecode WII5XTKTVP），verified:true。
+- 最终链接：主链接（GitHub Pages，推荐）https://baoying-chen.github.io/llm-pricing-board/ ；EdgeOne https://llm-pricing-board-5vliub0d.edgeone.cool?eo_token=110cc3278726c8fb9d595f7a0fd5e0d3&eo_time=1797213658 ；WorkBuddy https://108da9a2adaa41bebd78cc6120a5ec04.app.workbuddy.host/ 。
+
+【历史】2026-12-07 10:18（每周定价刷新 + token 续期）—— 1 条价格更新
 - 抓取 13 家厂商官方定价页（WebFetch + WebSearch 补充）。本轮写入 1 条可信更新：
   1. Anthropic Claude Mythos 5：缓存命中 0.50 → 1.00（$/M，官方 platform.claude.com 明确列出 Cache Hits & Refreshes $1/MTok；同档 Fable 5 已确认 $1，此前多轮标记待核对项本轮落实）。
 - apply_prices 更新 1 条、新增 0 条，主表维持 125 条；build_discount / build_excel / history 依次成功，history 更新 117 模型快照（2026-12-07），折扣逻辑零改动。
